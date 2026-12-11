@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Criar conta | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-side"><span class="eyebrow">FAÇA PARTE</span><h1>Seu lugar é<br><em>em movimento.</em></h1><p>Crie sua conta para participar das atividades e acompanhar suas inscrições.</p></div>
+  <div class="auth-card"><span class="eyebrow dark">NOVA CONTA</span><h2>Criar cadastro</h2><p>Preencha seus dados para começar.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Nome completo<input name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Seu nome"></label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email" placeholder="voce@email.com"></label>
+      <label>Senha<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></label>
+      <button class="btn btn-primary full" type="submit">Criar minha conta →</button>
+    </form>
+    <div class="auth-bottom">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></div>
+  </div>
+</section>
+{% endblock %}

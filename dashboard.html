@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Meu painel | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow dark">ÁREA DO PARTICIPANTE</span><h1>Olá, {{ current_user.name.split(' ')[0] }}!</h1><p>Acompanhe suas atividades e solicitações.</p></section>
+<div class="stats-grid">
+  <article class="stat-card"><span>Minhas inscrições</span><strong>{{ stats.enrollments }}</strong></article>
+  <article class="stat-card"><span>Equipes</span><strong>{{ stats.teams }}</strong></article>
+  <article class="stat-card"><span>Reservas solicitadas</span><strong>{{ stats.reservations }}</strong></article>
+</div>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">AGENDA</span><h2>Minhas inscrições</h2></div><a class="btn btn-secondary" href="{{ url_for('index') }}">Ver atividades</a></div>
+  {% if enrollments %}
+  <div class="activity-grid">{% for item in enrollments %}
+    <article class="activity-card"><span class="tag">{{ item.sport_name or "Atividade" }}</span><h3>{{ item.title }}</h3><ul class="details"><li>📍 {{ item.location }}</li><li>📅 {{ item.activity_date|brdate }}</li><li>🕒 {{ item.activity_time|ampm }}</li></ul></article>
+  {% endfor %}</div>
+  {% else %}<div class="empty">Você ainda não está inscrito em atividades. <a href="{{ url_for('index') }}">Confira a agenda.</a></div>{% endif %}
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">ESPAÇOS</span><h2>Minhas reservas recentes</h2></div><a class="btn btn-primary" href="{{ url_for('reservations') }}">Solicitar reserva</a></div>
+  {% if reservations %}
+  <div class="table-wrap"><table><thead><tr><th>Espaço</th><th>Data</th><th>Horário</th><th>Status</th></tr></thead><tbody>
+  {% for item in reservations %}<tr><td>{{ item.space_name }}</td><td>{{ item.reservation_date|brdate }}</td><td>{{ item.reservation_time|ampm }}</td><td><span class="tag status-{{ item.status }}">{{ {"pending":"Pendente","approved":"Aprovada","rejected":"Recusada"}.get(item.status,item.status) }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty">Você ainda não solicitou reservas.</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Administração | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow dark">GESTÃO DA PLATAFORMA</span><h1>Painel de <em>administração.</em></h1><p>Gerencie atividades, modalidades e solicitações de reserva.</p></section>
+<div class="stats-grid">
+  <article class="stat-card"><span>Participantes</span><strong>{{ stats.users }}</strong></article>
+  <article class="stat-card"><span>Atividades</span><strong>{{ stats.activities }}</strong></article>
+  <article class="stat-card"><span>Inscrições</span><strong>{{ stats.enrollments }}</strong></article>
+  <article class="stat-card"><span>Reservas pendentes</span><strong>{{ stats.pending }}</strong></article>
+</div>
+<div class="two-column">
+  <section class="panel"><h2>Publicar atividade</h2>
+    <form method="post" action="{{ url_for('create_activity') }}" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Título<input name="title" required maxlength="120"></label>
+      <label>Modalidade<select name="sport_id"><option value="">Outra / não definida</option>{% for sport in sports %}<option value="{{ sport.id }}">{{ sport.name }}</option>{% endfor %}</select></label>
+      <label>Descrição<textarea name="description" rows="3"></textarea></label>
+      <label>Local<input name="location" required maxlength="160"></label>
+      <label>Data<input type="date" name="activity_date" min="{{ now if now is defined else '' }}" required></label>
+      <div class="form-row">
+        <label>Hora<select name="activity_hour" required>{% for h in range(1,13) %}<option value="{{ h }}">{{ "%02d"|format(h) }}</option>{% endfor %}</select></label>
+        <label>Minuto<select name="activity_minute" required>{% for m in [0,15,30,45] %}<option value="{{ m }}">{{ "%02d"|format(m) }}</option>{% endfor %}</select></label>
+        <label>Período<select name="activity_period" required><option>AM</option><option>PM</option></select></label>
+      </div>
+      <label>Capacidade<input type="number" name="capacity" value="20" min="1" max="500" required></label>
+      <button class="btn btn-primary full">Publicar atividade</button>
+    </form>
+  </section>
+  <section class="panel"><h2>Adicionar modalidade</h2>
+    <form method="post" action="{{ url_for('create_sport') }}" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Nome<input name="name" required minlength="2" maxlength="80"></label>
+      <label>Ícone (emoji)<input name="icon" value="⚽" maxlength="8"></label>
+      <label>Descrição<textarea name="description" rows="3"></textarea></label>
+      <button class="btn btn-secondary full">Adicionar modalidade</button>
+    </form>
+  </section>
+</div>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">CONTROLE</span><h2>Atividades cadastradas</h2></div></div>
+  {% if activities %}<div class="table-wrap"><table><thead><tr><th>Atividade</th><th>Data</th><th>Inscritos</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+  {% for a in activities %}<tr><td><strong>{{ a.title }}</strong><small class="table-sub">{{ a.sport_name or "Sem modalidade" }} • {{ a.location }}</small></td><td>{{ a.activity_date|brdate }}<small class="table-sub">{{ a.activity_time|ampm }}</small></td><td>{{ a.enrolled }}/{{ a.capacity }}</td><td>{{ "Aberta" if a.status == "open" else "Fechada" }}</td><td class="actions-cell">
+    <form method="post" action="{{ url_for('activity_status', activity_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="status" value="{{ 'closed' if a.status == 'open' else 'open' }}"><button class="btn btn-small btn-secondary">{{ "Fechar" if a.status == "open" else "Reabrir" }}</button></form>
+    <form method="post" action="{{ url_for('delete_activity', activity_id=a.id) }}" onsubmit="return confirm('Excluir esta atividade e suas inscrições?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-small btn-danger">Excluir</button></form>
+  </td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="empty">Nenhuma atividade cadastrada.</p>{% endif %}
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">SOLICITAÇÕES</span><h2>Reservas recebidas</h2></div></div>
+  {% if reservations %}<div class="table-wrap"><table><thead><tr><th>Solicitante</th><th>Espaço / finalidade</th><th>Data e hora</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+  {% for r in reservations %}<tr><td>{{ r.user_name }}</td><td><strong>{{ r.space_name }}</strong><small class="table-sub">{{ r.purpose }}</small></td><td>{{ r.reservation_date|brdate }} • {{ r.reservation_time|ampm }}</td><td>{{ {"pending":"Pendente","approved":"Aprovada","rejected":"Recusada"}.get(r.status,r.status) }}</td><td>{% if r.status == "pending" %}<div class="actions-cell">
+    <form method="post" action="{{ url_for('reservation_status', reservation_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="status" value="approved"><button class="btn btn-small btn-primary">Aprovar</button></form>
+    <form method="post" action="{{ url_for('reservation_status', reservation_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="status" value="rejected"><button class="btn btn-small btn-danger">Recusar</button></form>
+  </div>{% else %}—{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="empty">Nenhuma reserva recebida.</p>{% endif %}
+</section>
+{% endblock %}

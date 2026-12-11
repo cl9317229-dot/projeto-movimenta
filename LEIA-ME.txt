@@ -1,0 +1,46 @@
+MOVIMENTA PROPRIÁ - ATUALIZAÇÃO DE PERFIL E RECUPERAÇÃO DE SENHA
+
+ARQUIVOS DO PACOTE
+- app.py: substitui o app.py atual.
+- templates/base.html: substitui o base.html atual.
+- templates/login.html: substitui o login.html atual.
+- templates/profile.html: novo arquivo.
+- templates/forgot_password.html: novo arquivo.
+- templates/reset_password.html: novo arquivo.
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança da pasta do projeto.
+2. Extraia este ZIP.
+3. Copie app.py para a pasta principal movimenta_propria, substituindo o antigo.
+4. Copie os HTML da pasta templates do ZIP para a pasta templates do projeto.
+5. Substitua base.html e login.html quando o Windows perguntar. Adicione os outros três arquivos.
+6. NÃO apague nem substitua movimenta.db. Este pacote não contém banco de dados.
+7. Mantenha os outros arquivos atuais: admin.html, register.html, dashboard.html, reservations.html, error.html, static/style.css e static/app.js.
+
+EXECUTAR
+No terminal do VS Code, dentro da pasta movimenta_propria:
+  python -m pip install -r requirements.txt
+  python app.py
+Abra http://127.0.0.1:5000
+
+O perfil estará no menu como "Meu perfil" para participantes e administradores.
+A troca de nome e senha exige a senha atual. A troca de e-mail exige confirmação no novo endereço.
+A recuperação de senha envia um link de uso único com validade de 30 minutos.
+
+CONFIGURAR GMAIL MAIS TARDE (PowerShell)
+Crie uma Senha de app na Conta Google. NÃO use a senha normal do Gmail.
+No terminal do VS Code, defina:
+  $env:MAIL_USERNAME="seuemail@gmail.com"
+  $env:MAIL_APP_PASSWORD="SENHA_DE_APLICATIVO_DO_GOOGLE"
+  $env:MAIL_DEFAULT_SENDER="seuemail@gmail.com"
+  $env:SECRET_KEY=(python -c "import secrets; print(secrets.token_hex(32))")
+Depois execute python app.py no mesmo terminal.
+Essas variáveis duram apenas enquanto essa janela do PowerShell estiver aberta.
+Para hospedagem pública, defina APP_BASE_URL com o endereço HTTPS real do site.
+
+SEGURANÇA
+- Nunca coloque sua senha normal do Gmail no código.
+- Nunca compartilhe sua senha de aplicativo.
+- Antes de publicar na internet, use HTTPS, SECRET_KEY forte e FLASK_DEBUG=0.
+- A conta administrativa padrão continua sendo admin@movimenta.local / Admin@123 somente se ela ainda não existir no banco. Altere a senha após o primeiro acesso.
+- A atualização cria uma tabela account_tokens no banco existente; não apaga as tabelas antigas.

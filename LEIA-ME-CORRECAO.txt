@@ -1,0 +1,27 @@
+MOVIMENTA PROPRIÁ — PACOTE CORRIGIDO DE PÁGINAS
+
+O QUE FOI CORRIGIDO
+- Criados os seis templates ausentes: index.html, register.html, dashboard.html,
+  reservations.html, admin.html e error.html.
+- Adicionado static/style.css e static/app.js para o layout e menu.
+- Mantidos app.py e os cinco templates originais enviados.
+
+INSTALAÇÃO SEGURA
+1. Pare o servidor no PowerShell com CTRL+C.
+2. Faça uma cópia de segurança da pasta movimenta_update atual.
+3. Extraia este ZIP.
+4. Copie o conteúdo da pasta movimenta_update deste pacote para a pasta
+   movimenta_update do seu projeto, permitindo substituir os arquivos quando solicitado.
+5. NÃO apague, substitua ou mova o arquivo movimenta.db.
+6. Dentro da pasta movimenta_update, execute:
+   python app.py
+7. Abra http://127.0.0.1:5000
+
+IMPORTANTE
+- Este pacote não contém movimenta.db; seu banco de dados original deve permanecer no lugar.
+- O projeto depende do Flask e do Werkzeug. Se faltar alguma dependência:
+  python -m pip install flask werkzeug
+- A conta administrativa padrão documentada no código é:
+  admin@movimenta.local / Admin@123
+  Isso só se aplica se essa conta ainda não existir no banco. Altere a senha após entrar.
+- Antes de publicar na internet, configure SECRET_KEY forte, HTTPS e FLASK_DEBUG=0.

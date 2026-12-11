@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Meu perfil | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow dark">CONFIGURAÇÕES DA CONTA</span><h1>Meu <em>perfil.</em></h1><p>Atualize seus dados e mantenha sua conta protegida.</p></section>
+<div class="admin-grid">
+  <section class="panel"><span class="eyebrow dark">DADOS PESSOAIS</span><h2>Alterar nome</h2>
+    <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="update_name"><label>Nome completo<input name="name" value="{{ current_user.name }}" required minlength="2" maxlength="100"></label><label>Confirme sua senha atual<input type="password" name="current_password" required autocomplete="current-password"></label><button class="btn btn-primary full">Salvar nome</button></form>
+  </section>
+  <section class="panel"><span class="eyebrow dark">E-MAIL</span><h2>Alterar endereço</h2><p>Seu e-mail atual: <b>{{ current_user.email }}</b></p>
+    <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="change_email"><label>Novo e-mail<input type="email" name="new_email" placeholder="novo@email.com" required autocomplete="email"></label><label>Confirme sua senha atual<input type="password" name="current_password" required autocomplete="current-password"></label><button class="btn btn-primary full">Enviar confirmação</button></form>
+    <small class="muted">O endereço só será alterado depois que você abrir o link enviado ao novo e-mail. O link expira em 30 minutos.</small>
+  </section>
+  <section class="panel"><span class="eyebrow dark">SEGURANÇA</span><h2>Alterar senha</h2>
+    <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="change_password"><label>Senha atual<input type="password" name="current_password" required autocomplete="current-password"></label><label>Nova senha<input type="password" name="new_password" required minlength="8" autocomplete="new-password"></label><label>Confirme a nova senha<input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"></label><button class="btn btn-primary full">Atualizar senha</button></form>
+  </section>
+</div>
+{% endblock %}

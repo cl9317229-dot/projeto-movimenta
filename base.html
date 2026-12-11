@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2d">
+  <title>{% block title %}Movimenta Propriá{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span><span>MOVIMENTA <b>PROPRIÁ</b><small>ESPORTE • TECNOLOGIA • COMUNIDADE</small></span></a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('show')">☰</button>
+  <nav class="nav">
+    <a href="{{ url_for('index') }}">Início</a>
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}">Meu painel</a><a href="{{ url_for('reservations') }}">Reservas</a>
+      <a href="{{ url_for('profile') }}">Meu perfil</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Administração</a>{% endif %}
+      <span class="nav-user">Olá, {{ current_user.name.split(' ')[0] }}</span>
+      <form method="post" action="{{ url_for('logout') }}" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="nav-logout">Sair</button></form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Entrar</a><a class="nav-cta" href="{{ url_for('register') }}">Criar conta</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><div><b>MOVIMENTA PROPRIÁ</b><span>Feito para aproximar pessoas por meio do esporte.</span></div><span>© 2026 • Projeto comunitário</span></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

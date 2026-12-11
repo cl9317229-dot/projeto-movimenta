@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Entrar | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-side"><span class="eyebrow">BEM-VINDO DE VOLTA</span><h1>Seu próximo<br><em>movimento</em><br>começa aqui.</h1><p>Acesse sua conta e continue fazendo parte dessa comunidade.</p><div class="auth-decoration">⚽ 🏃 🏀</div></div>
+  <div class="auth-card"><span class="eyebrow dark">SUA CONTA</span><h2>Entrar no Movimenta</h2><p>Informe seus dados para continuar.</p>
+    <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>E-mail<input type="email" name="email" placeholder="voce@email.com" required autocomplete="email"></label><label>Senha<input type="password" name="password" placeholder="Sua senha" required autocomplete="current-password"></label><button class="btn btn-primary full">Entrar na plataforma →</button></form>
+    <div class="auth-bottom"><a href="{{ url_for('forgot_password') }}">Esqueci minha senha</a></div>
+    <div class="auth-bottom">Ainda não tem conta? <a href="{{ url_for('register') }}">Criar conta</a></div>
+  </div>
+</section>
+{% endblock %}

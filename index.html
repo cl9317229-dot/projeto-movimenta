@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Início | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">ESPORTE • TECNOLOGIA • COMUNIDADE</span>
+    <h1>Propriá em movimento.<br><em>Todo mundo participa.</em></h1>
+    <p>Encontre atividades esportivas, participe de eventos e ajude a movimentar nossa comunidade.</p>
+    <div class="actions">
+      {% if current_user %}
+        <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Acessar meu painel</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Criar minha conta</a>
+        <a class="btn btn-secondary" href="{{ url_for('login') }}">Já tenho cadastro</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">⚽ 🏀 🏐</div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">MODALIDADES</span><h2>Encontre seu esporte</h2></div></div>
+  {% if sports %}
+  <div class="sport-grid">
+    {% for sport in sports %}
+    <article class="sport-card"><span class="sport-icon">{{ sport.icon or "⚽" }}</span><h3>{{ sport.name }}</h3><p>{{ sport.description or "Atividades para toda a comunidade." }}</p></article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">As modalidades serão divulgadas em breve.</p>{% endif %}
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow dark">AGENDA</span><h2>Próximas atividades</h2><p>Confira as atividades abertas para inscrição.</p></div></div>
+  {% if activities %}
+  <div class="activity-grid">
+    {% for activity in activities %}
+    <article class="activity-card">
+      <div class="activity-top"><span class="sport-icon small">{{ activity.icon or "🏅" }}</span><span class="tag">{{ activity.sport_name or "Atividade" }}</span></div>
+      <h3>{{ activity.title }}</h3>
+      <p>{{ activity.description or "Participe desta atividade comunitária." }}</p>
+      <ul class="details">
+        <li>📍 {{ activity.location }}</li>
+        <li>📅 {{ activity.activity_date|brdate }}</li>
+        <li>🕒 {{ activity.activity_time|ampm }}</li>
+        <li>👥 {{ activity.enrolled }}/{{ activity.capacity }} inscritos</li>
+      </ul>
+      {% if current_user %}
+      <form method="post" action="{{ url_for('enroll', activity_id=activity.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-primary full" type="submit">Inscrever-me</button>
+      </form>
+      {% else %}<a class="btn btn-primary full" href="{{ url_for('login') }}">Entre para se inscrever</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty">Ainda não há atividades abertas. Volte em breve!</div>{% endif %}
+</section>
+{% endblock %}

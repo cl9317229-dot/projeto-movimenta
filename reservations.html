@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reservas | Movimenta Propriá{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow dark">ESPAÇOS COMUNITÁRIOS</span><h1>Solicitar <em>reserva.</em></h1><p>Envie uma solicitação para utilizar um espaço. A administração fará a análise.</p></section>
+<div class="two-column">
+  <section class="panel"><h2>Nova solicitação</h2>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Espaço desejado<input name="space_name" required maxlength="120" placeholder="Ex.: Quadra esportiva"></label>
+      <label>Data<input type="date" name="reservation_date" min="{{ today }}" required></label>
+      <div class="form-row">
+        <label>Hora<select name="reservation_hour" required>{% for h in range(1,13) %}<option value="{{ h }}">{{ "%02d"|format(h) }}</option>{% endfor %}</select></label>
+        <label>Minuto<select name="reservation_minute" required>{% for m in [0,15,30,45] %}<option value="{{ m }}">{{ "%02d"|format(m) }}</option>{% endfor %}</select></label>
+        <label>Período<select name="reservation_period" required><option>AM</option><option>PM</option></select></label>
+      </div>
+      <label>Finalidade<textarea name="purpose" rows="4" required maxlength="500" placeholder="Explique brevemente para que deseja utilizar o espaço."></textarea></label>
+      <button class="btn btn-primary full" type="submit">Enviar solicitação</button>
+    </form>
+  </section>
+  <section class="panel"><h2>Minhas solicitações</h2>
+    {% if reservations %}<div class="stack-list">{% for item in reservations %}
+      <article class="list-item"><div><strong>{{ item.space_name }}</strong><p>{{ item.reservation_date|brdate }} • {{ item.reservation_time|ampm }}</p><small>{{ item.purpose }}</small></div><span class="tag status-{{ item.status }}">{{ {"pending":"Pendente","approved":"Aprovada","rejected":"Recusada"}.get(item.status,item.status) }}</span></article>
+    {% endfor %}</div>{% else %}<p class="empty">Nenhuma solicitação até agora.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
